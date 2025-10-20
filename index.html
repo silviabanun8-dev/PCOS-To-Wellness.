@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCOS To Wellness</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- Untuk chart -->
+</head>
+<body>
+    <div id="disclaimer-popup" class="popup">
+        <div class="popup-content">
+            <h2>Disclaimer</h2>
+            <p>Aplikasi ini untuk edukasi saja. Konsultasikan dengan dokter atau ahli gizi untuk saran medis pribadi. Dirancang oleh Mahasiswa Gizi, Fakultas Kesehatan Masyarakat, Universitas Tadulako.</p>
+            <button onclick="closeDisclaimer()">Saya Mengerti</button>
+        </div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">PCOS To Wellness 🌿</div>
+            <ul>
+                <li><a href="#" onclick="showSection('beranda')">Beranda</a></li>
+                <li><a href="#" onclick="showSection('edukasi')">Edukasi</a></li>
+                <li><a href="#" onclick="showSection('diet')">Diet Personal</a></li>
+                <li><a href="#" onclick="showSection('resep')">Resep Sehat</a></li>
+                <li><a href="#" onclick="showSection('game')">Game Interaktif</a></li>
+                <li><a href="#" onclick="showSection('pelacakan')">Pelacakan</a></li>
+                <li><a href="#" onclick="showSection('tentang')">Tentang</a></li>
+            </ul>
+            <button id="theme-toggle" onclick="toggleTheme()">🌙 Tema Gelap</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Beranda -->
+        <section id="beranda" class="section active">
+            <div class="hero">
+                <div id="particles"></div> <!-- Particle effects -->
+                <h1>Selamat Datang di PCOS To Wellness! 💚</h1>
+                <p>Aplikasi edukasi interaktif untuk panduan gizi dan gaya hidup sehat bagi wanita Indonesia dengan PCOS. Kelola gejala melalui diet rendah GI, olahraga, dan pelacakan harian. Mulai perjalanan sehat Anda sekarang!</p>
+                <div class="cta-buttons">
+                    <button onclick="showSection('edukasi')">Mulai Edukasi Sekarang! 🚀</button>
+                    <button onclick="showSection('diet')">Buat Profil Diet</button>
+                </div>
+            </div>
+            <div class="features">
+                <h2>Fitur Unggulan Kami</h2>
+                <div class="feature-grid">
+                    <div class="feature-card"><h3>Modul Edukasi 📚</h3><p>Quiz 10 pertanyaan, video kategori, badge!</p></div>
+                    <div class="feature-card"><h3>Diet Personal 🧮</h3><p>BMI visual, chart kalori, rekomendasi.</p></div>
+                    <div class="feature-card"><h3>Bank Resep 🍲</h3><p>50+ resep dengan filter & kalkulator.</p></div>
+                    <div class="feature-card"><h3>Game & Pelacakan 🎮</h3><p>Game 15 ronde, grafik, export data.</p></div>
+                </div>
+            </div>
+            <div class="infographics">
+                <h2>Infografis PCOS</h2>
+                <div class="info-grid">
+                    <div class="info-card"><span class="icon">🩸</span><h3>Gejala</h3><p>Haid tidak teratur, jerawat.</p></div>
+                    <div class="info-card"><span class="icon">🥦</span><h3>Gizi</h3><p>Rendah GI, tinggi serat.</p></div>
+                    <div class="info-card"><span class="icon">🏃‍♀️</span><h3>Gaya Hidup</h3><p>Olahraga, tidur cukup.</p></div>
+                </div>
+            </div>
+            <div class="tips"><h2>Tips Harian PCOS</h2><p id="daily-tip">Loading...</p></div>
+        </section>
+
+        <!-- Edukasi -->
+        <section id="edukasi" class="section">
+            <h1>Modul Edukasi: Quiz & Video</h1>
+            <div id="quiz-section" class="quiz">
+                <div id="question-container"></div>
+                <button id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+                <button id="submit-btn" onclick="submitQuiz()" style="display:none;">Submit</button>
+                <button onclick="resetQuiz()">Reset</button>
+            </div>
+            <div id="result-section" style="display:none;" class="rekomendasi">
+                <h2 id="result-title"></h2><p id="result-score"></p><div id="result-feedback"></div>
+                <button onclick="shareResult()">Share Hasil</button>
+            </div>
+            <div class="videos">
+                <h2>Video Edukasi</h2>
+                <div class="video-tabs">
+                    <button onclick="loadVideos('Motivasi')">Motivasi</button>
+                    <button onclick="loadVideos('Olahraga')">Olahraga</button>
+                    <button onclick="loadVideos('Gizi')">Gizi</button>
+                    <button onclick="loadVideos('EdukasiPCOS')">Edukasi PCOS</button>
+                </div>
+                <div id="video-container"></div>
+            </div>
+        </section>
+
+        <!-- Diet Personal -->
+        <section id="diet" class="section">
+            <h1>Diet Personal Kalkulator</h1>
+            <form id="diet-form">
+                <input type="number" id="usia" placeholder="Usia" required>
+                <input type="number" id="berat" placeholder="Berat (kg)" required>
+                <input type="number" id="tinggi" placeholder="Tinggi (cm)" required>
+                <select id="aktivitas"><option>Sedentari</option><option>Aktif</option></select>
+                <input type="text" id="preferensi" placeholder="Preferensi (nabati, ikan, dll.)" list="pref-list">
+                <datalist id="pref-list"><option value="Nabati"><option value="Ikan"><option value="Tropis"></datalist>
+                <button type="button" onclick="generateDiet()">Generate</button>
+            </form>
+            <div id="rekomendasi" class="rekomendasi slide-in" style="display:none;">
+                <div class="bmi-progress"><div id="bmi-fill"></div></div>
+                <canvas id="diet-chart"></canvas>
+                <div id="diet-result"></div>
+            </div>
+        </section>
+
+        <!-- Resep Sehat -->
+        <section id="resep" class="section">
+            <h1>Bank Resep Sehat (50+)</h1>
+            <select id="kategori-filter" onchange="filterResep(this.value)">
+                <option>Semua</option><option>Sarapan</option><option>Makan Siang</option><option>Camilan</option><option>Makan Malam</option>
+            </select>
+            <div id="resep-container" class="resep-grid"></div>
+            <div class="kalkulator">
+                <h3>Kalkulator Kalori</h3>
+                <input id="makanan-input" placeholder="Masukkan makanan">
+                <button onclick="hitungKalori()">Hitung</button>
+                <p id="hasil-kalori"></p>
+            </div>
+        </section>
+
+        <!-- Game Interaktif -->
+        <section id="game" class="section">
+            <h1>Game: PCOS Food Challenge</h1>
+            <div id="game-stats"><p>Skor: <span id="score">0</span> | Level: <span id="level">1</span> | Ronde: <span id="round">0/15</span></div>
+            <div id="game-section" class="quiz">
+                <div id="game-question"></div>
+                <div id="options-container" class="drag-container"></div>
+                <button id="start-game-btn" onclick="startGame()">Mulai</button>
+                <button onclick="resetGame()">Reset</button>
+            </div>
+            <div id="game-result" style="display:none;" class="rekomendasi">
+                <h2 id="game-result-title"></h2><p id="game-score"></p><div id="game-feedback"></div>
+            </div>
+        </section>
+
+        <!-- Pelacakan -->
+        <section id="pelacakan" class="section">
+            <h1>Pelacakan Harian</h1>
+            <form>
+                <input type="text" id="makanan" placeholder="Makanan hari ini">
+                <textarea id="gejala" placeholder="Gejala"></textarea>
+                <button type="button" onclick="simpanPelacakan()">Simpan</button>
+                <button type="button" onclick="exportData()">Export CSV</button>
+            </form>
+            <canvas id="chart-gejala"></canvas>
+            <ul id="riwayat-log" class="riwayat-log"></ul>
+        </section>
+
+        <!-- Tentang -->
+        <section id="tentang" class="section">
+            <h1>Tentang Kami</h1>
+            <p>Dirancang oleh Mahasiswa Gizi, Fakultas Kesehatan Masyarakat, Universitas Tadulako. Tujuan: Memberdayakan wanita Indonesia mengelola PCOS melalui gizi dan gaya hidup sehat.</p>
+            <p>Kontak: gizi@untad.ac.id</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025, Program Studi Gizi. Semua hak dilindungi. | <button onclick="clearAllData()">Clear Data</button></p>
+        <p>Disclaimer: Edukasi saja, bukan pengganti medis.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
